@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fiddler on the Roof - Slideshow</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family: Arial, Helvetica, sans-serif; margin:0; background:#fff; color:#222}
+    .container{width:92%; max-width:980px; margin:18px auto}
+    .header-box{border:2px solid #b28b6a; padding:14px; display:flex; align-items:center; gap:12px}
+    .header-logo img{height:80px; object-fit:contain}
+    .header-title{font-family:'Georgia',serif;font-size:36px;color:#8b4f2b;margin:0}
+    .controls{display:flex;gap:8px;margin:8px 0 14px 0;align-items:center}
+    .controls button{padding:8px 12px;border:1px solid #9c8a78;background:#f5efe9;color:#5a3c2a;border-radius:6px;font-weight:600;cursor:pointer}
+    .thumbs-row{display:flex;gap:6px;padding:6px 0;overflow-x:auto}
+    .thumb{border:1px solid #cfc0b0;padding:4px;background:#fff;cursor:pointer}
+    .thumb img{height:54px;display:block}
+    .main-img-wrap{padding:12px 0;text-align:center}
+    .main-img{width:100%;max-height:520px;object-fit:contain;border:1px solid #ddd}
+    .caption{font-size:12px;color:#555;margin-top:6px;text-align:center}
+    .text-box{border:2px solid #bfbfbf;padding:16px;margin-top:16px;background:#fff8f4}
+    .text-box p{line-height:1.6;margin:10px 0}
+    @media(max-width:640px){
+      .header-title{font-size:24px}
+      .header-logo img{height:56px}
+      .thumb img{height:44px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-box">
+      <div class="header-logo">
+        <img src="images/fa440247-9e4b-4c5d-84b6-4f774e178a7a.png" alt="logo">
+      </div>
+      <div>
+        <h1 class="header-title">Fiddler on the Roof</h1>
+        <div style="color:#8b4f2b;margin-top:6px;">JR.</div>
+      </div>
+    </div>
+
+    <!-- Intro text -->
+    <div class="text-box">
+      <p>Thanks to everyone who made <strong>Fiddler on the Roof Jr.</strong> such a smashing success! After all the hard work on rehearsals and set building and promotion, it really paid off.</p>
+      <p>I've started putting up a <strong>slide show</strong> of the production. Please feel free to download the files. If you want high resolution photos, please contact the organizers.</p>
+      <p><strong>BRAVO!!!</strong> — Mrs. Juroszek</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button onclick="firstSlide()">First</button>
+      <button onclick="prevSlide()">Prev</button>
+      <button onclick="nextSlide()">Next</button>
+      <button onclick="lastSlide()">Last</button>
+    </div>
+
+    <!-- Thumbnails -->
+    <div class="thumbs-row">
+      <div class="thumb"><img src="images/z7053440137452_c0925858f4af646aa9229d42f1355816.jpg" onclick="showSlide(0)"></div>
+      <div class="thumb"><img src="images/z7053440143064_53b21d6c5e98e143957d27cba50a7115.jpg" onclick="showSlide(1)"></div>
+      <div class="thumb"><img src="images/z7053440130621_77cf9799d207803576ce47455ae77daf.jpg" onclick="showSlide(2)"></div>
+      <div class="thumb"><img src="images/z7053440128752_f8e00f04ab24aa32072116c2dcca40dd.jpg" onclick="showSlide(3)"></div>
+      <div class="thumb"><img src="images/z7053440137452_c0925858f4af646aa9229d42f1355816.jpg" onclick="showSlide(4)"></div>
+      <div class="thumb"><img src="images/z7053440143064_53b21d6c5e98e143957d27cba50a7115.jpg" onclick="showSlide(5)"></div>
+    </div>
+
+    <!-- Main image -->
+    <div class="main-img-wrap">
+      <img class="main-img" id="slideImage" src="images/z7053440137452_c0925858f4af646aa9229d42f1355816.jpg" alt="slideshow">
+      <div class="caption" id="caption">Slide 1 - Do You Love Me?</div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {src:"images/z7053440137452_c0925858f4af646aa9229d42f1355816.jpg", cap:"Slide 1 - Do You Love Me?"},
+      {src:"images/z7053440143064_53b21d6c5e98e143957d27cba50a7115.jpg", cap:"Slide 2 - Tradition"},
+      {src:"images/z7053440130621_77cf9799d207803576ce47455ae77daf.jpg", cap:"Slide 3 - Matchmaker"},
+      {src:"images/z7053440128752_f8e00f04ab24aa32072116c2dcca40dd.jpg", cap:"Slide 4 - If I Were a Rich Man"},
+      {src:"images/z7053440137452_c0925858f4af646aa9229d42f1355816.jpg", cap:"Slide 5 - Sunrise, Sunset"},
+      {src:"images/z7053440143064_53b21d6c5e98e143957d27cba50a7115.jpg", cap:"Slide 6 - Finale"}
+    ];
+    let current = 0;
+    const imgEl = document.getElementById("slideImage");
+    const capEl = document.getElementById("caption");
+
+    function showSlide(n){
+      current = n;
+      imgEl.src = slides[current].src;
+      capEl.textContent = slides[current].cap;
+    }
+    function prevSlide(){
+      current = (current-1+slides.length)%slides.length;
+      showSlide(current);
+    }
+    function nextSlide(){
+      current = (current+1)%slides.length;
+      showSlide(current);
+    }
+    function firstSlide(){ showSlide(0); }
+    function lastSlide(){ showSlide(slides.length-1); }
+  </script>
+</body>
+</html>
